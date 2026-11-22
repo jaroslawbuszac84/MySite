@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 from .models import Item
+from .forms import ItemForm
 
 # Create your views here.
 
@@ -17,7 +18,14 @@ def detail(request,id):
         'item': item
     }
     return render(request, 'myapp/detail.html', context)
-    
 
-def item(request):
-    return HttpResponse("<h1>This is an item view</h1>")
+def create_item(request):
+    if request.method=="POST":
+        print("Post request is triggered")
+        print(request.POST)
+
+    form = ItemForm()
+    context = {
+        'form':form
+    }
+    return render(request,'myapp/item-form.html',context)
